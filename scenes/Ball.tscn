@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://dj65qfmdsbay3"]
+
+[ext_resource type="Texture2D" uid="uid://b1ijuneyuybjr" path="res://assets/ball.png" id="1_d73vv"]
+[ext_resource type="Script" uid="uid://j0ljxxysgn1c" path="res://scripts/ball.gd" id="1_ja1hk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ja1hk"]
+
+[node name="Ball" type="CharacterBody2D"]
+position = Vector2(640, 360)
+script = ExtResource("1_ja1hk")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_d73vv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ja1hk")

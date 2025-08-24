@@ -1,0 +1,67 @@
+[gd_scene load_steps=9 format=3 uid="uid://ccjr68s01md52"]
+
+[ext_resource type="PackedScene" uid="uid://dtt5tl2o0vgi2" path="res://scenes/Player.tscn" id="1_0bbpv"]
+[ext_resource type="Script" uid="uid://bytcir80lv7ku" path="res://scripts/main.gd" id="1_vcsgt"]
+[ext_resource type="PackedScene" uid="uid://by1ct7yh2caxi" path="res://scenes/Computer.tscn" id="2_rarhs"]
+[ext_resource type="PackedScene" uid="uid://dj65qfmdsbay3" path="res://scenes/Ball.tscn" id="3_vcsgt"]
+[ext_resource type="Texture2D" uid="uid://b8tx6i5y57d13" path="res://assets/wall-horizontal.png" id="4_rarhs"]
+[ext_resource type="Texture2D" uid="uid://cftlusqqjuolj" path="res://assets/wall-vertical.png" id="6_c01mt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vcsgt"]
+size = Vector2(1188, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c01mt"]
+size = Vector2(20, 614)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_vcsgt")
+
+[node name="Player" parent="." instance=ExtResource("1_0bbpv")]
+position = Vector2(100, 356)
+
+[node name="Computer" parent="." instance=ExtResource("2_rarhs")]
+
+[node name="Ball" parent="." instance=ExtResource("3_vcsgt")]
+
+[node name="TopWall" type="StaticBody2D" parent="."]
+position = Vector2(640, 40)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TopWall"]
+texture = ExtResource("4_rarhs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall"]
+shape = SubResource("RectangleShape2D_vcsgt")
+
+[node name="BotWall" type="StaticBody2D" parent="."]
+position = Vector2(640, 680)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="BotWall"]
+texture = ExtResource("4_rarhs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BotWall"]
+shape = SubResource("RectangleShape2D_vcsgt")
+
+[node name="GoalLeft" type="Area2D" parent="."]
+position = Vector2(56, 359)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="GoalLeft"]
+texture = ExtResource("6_c01mt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GoalLeft"]
+shape = SubResource("RectangleShape2D_c01mt")
+
+[node name="GoalRight" type="Area2D" parent="."]
+position = Vector2(1223, 359)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="GoalRight"]
+texture = ExtResource("6_c01mt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GoalRight"]
+shape = SubResource("RectangleShape2D_c01mt")
+
+[connection signal="body_entered" from="GoalLeft" to="." method="_on_goal_left_body_entered"]
+[connection signal="body_entered" from="GoalRight" to="." method="_on_goal_right_body_entered"]
